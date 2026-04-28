@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabibi — طبيبي | Plateforme Médicale Algérienne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#007A23;--green-mid:#009E2D;--green-light:#e8f5ec;--green-pale:#f0faf3;
+  --white:#ffffff;--bg:#f4f6f8;--bg-soft:#fafbfc;
+  --border:#dde3ea;--border-soft:#eef1f5;
+  --text:#0f1c2e;--text-2:#3d5166;--text-3:#7a8fa6;--text-4:#b0bec5;
+  --blue:#1557a0;--blue-light:#e8f0fb;
+  --red:#c0392b;--red-light:#fdf0ef;
+  --amber:#b45309;--amber-light:#fef3e2;
+  --purple:#6d28d9;--purple-light:#ede9fe;
+  --radius:12px;--radius-sm:8px;--radius-xs:6px;
+  --shadow-sm:0 1px 4px rgba(0,0,0,0.06);
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow-md:0 6px 28px rgba(0,0,0,0.11);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+[dir="rtl"]{font-family:'Cairo',sans-serif}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f0f0f0}
+::-webkit-scrollbar-thumb{background:#ccd5dd;border-radius:3px}
+
+/* ── LANG BAR ── */
+.lang-bar{background:var(--white);border-bottom:1px solid var(--border-soft);padding:6px 24px;display:flex;align-items:center;justify-content:space-between}
+.lang-flags{display:flex;gap:6px}
+.lang-btn{padding:4px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:12px;font-family:inherit;color:var(--text-3);transition:all .18s}
+.lang-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.lang-btn:hover:not(.active){border-color:var(--green);color:var(--green)}
+
+/* ── HEADER ── */
+.header{background:var(--white);border-bottom:1.5px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:33px;z-index:100}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{width:36px;height:36px;background:var(--green);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-cross{width:18px;height:18px;position:relative}
+.logo-cross::before,.logo-cross::after{content:'';position:absolute;background:#fff;border-radius:2px}
+.logo-cross::before{width:4px;height:18px;left:7px;top:0}
+.logo-cross::after{width:18px;height:4px;left:0;top:7px}
+.logo-name{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.logo-sub-txt{font-size:11px;color:var(--text-3);font-family:'Cairo',sans-serif}
+
+/* ── USER AREA (top right) ── */
+.user-area{display:flex;align-items:center;gap:10px}
+.user-pill{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:30px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;transition:all .18s}
+.user-pill:hover{border-color:var(--green);background:var(--green-pale)}
+.user-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.user-info{line-height:1.2}
+.user-name{font-size:13px;font-weight:600;color:var(--text)}
+.user-role{font-size:11px;color:var(--text-3)}
+.btn-logout{background:none;border:1.5px solid var(--border);padding:6px 14px;border-radius:var(--radius-xs);cursor:pointer;font-size:12px;font-family:inherit;font-weight:500;color:var(--text-3);transition:all .18s}
+.btn-logout:hover{border-color:var(--red);color:var(--red)}
+.btn-login-header{background:var(--green);color:#fff;border:none;padding:8px 18px;border-radius:var(--radius-xs);cursor:pointer;font-size:13px;font-family:inherit;font-weight:600;transition:background .18s}
+.btn-login-header:hover{background:var(--green-mid)}
+
+/* ── NAV (only for admin) ── */
+.admin-nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:2px;height:44px;align-items:center}
+.admin-nav .tab{padding:8px 16px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text-3);border-bottom:2px solid transparent;height:44px;display:flex;align-items:center;background:transparent;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:all .18s;white-space:nowrap}
+.admin-nav .tab.active{color:var(--green);border-bottom-color:var(--green)}
+.admin-nav .tab:hover:not(.active){color:var(--text-2)}
+
+/* ── LOGIN PAGE ── */
+.login-page{min-height:calc(100vh - 95px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;background:var(--bg)}
+.login-hero{text-align:center;margin-bottom:36px}
+.login-logo{width:56px;height:56px;background:var(--green);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.login-logo-cross{width:28px;height:28px;position:relative}
+.login-logo-cross::before,.login-logo-cross::after{content:'';position:absolute;background:#fff;border-radius:3px}
+.login-logo-cross::before{width:6px;height:28px;left:11px;top:0}
+.login-logo-cross::after{width:28px;height:6px;left:0;top:11px}
+.login-hero h1{font-size:26px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:-.5px}
+.login-hero p{font-size:14px;color:var(--text-3)}
+
+.role-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;max-width:700px;width:100%}
+.role-card{flex:1;min-width:180px;max-width:200px;background:var(--white);border:2px solid var(--border);border-radius:var(--radius);padding:22px 16px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm)}
+.role-card:hover{border-color:var(--green);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.role-card.selected{border-color:var(--green);background:var(--green-pale)}
+.role-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 10px}
+.role-card h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.role-card p{font-size:12px;color:var(--text-3)}
+
+.login-form-box{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;width:100%;max-width:380px;box-shadow:var(--shadow)}
+.login-form-box h2{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+.login-form-box .role-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:18px}
+.fgroup{margin-bottom:14px}
+.fgroup label{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.fgroup input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--radius-xs);font-size:14px;font-family:inherit;background:var(--white);color:var(--text);outline:none;transition:border .18s}
+.fgroup input:focus{border-color:var(--green)}
+.fgroup input::placeholder{color:var(--text-4)}
+.login-hint{font-size:11px;color:var(--text-3);background:var(--bg);border-radius:var(--radius-xs);padding:8px 10px;margin-bottom:14px;line-height:1.5}
+.login-hint strong{color:var(--text-2)}
+.btn-login{width:100%;background:var(--green);color:#fff;border:none;padding:11px;border-radius:var(--radius-xs);cursor:pointer;font-size:14px;font-family:inherit;font-weight:600;transition:background .18s}
+.btn-login:hover{background:var(--green-mid)}
+.login-err{color:var(--red);font-size:12px;margin-top:8px;display:none}
+.back-to-roles{background:none;border:none;color:var(--text-3);font-size:12px;cursor:pointer;margin-top:12px;font-family:inherit;text-decoration:underline;display:block;text-align:center}
+.back-to-roles:hover{color:var(--text-2)}
+
+/* ── HERO / SEARCH ── */
+.hero{background:var(--white);border-bottom:1px solid var(--border);padding:44px 24px 36px}
+.hero-inner{max-width:680px;margin:0 auto;text-align:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px solid #c3e6cc;color:var(--green);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:18px}
+.hero-dot{width:6px;height:6px;background:var(--green-mid);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:28px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:10px;letter-spacing:-.5px}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero p{font-size:15px;color:var(--text-2);margin-bottom:26px;line-height:1.6}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-row input,.search-row select{flex:1;min-width:160px;padding:11px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--white);color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border .18s}
+.search-row input::placeholder{color:var(--text-4)}
+.search-row input:focus,.search-row select:focus{border-color:var(--green)}
+.btn-search{background:var(--green);color:#fff;border:none;padding:11px 26px;border-radius:var(--radius-sm);cursor:pointer;font-weight:600;font-family:inherit;font-size:14px;transition:background .18s}
+.btn-search:hover{background:var(--green-mid)}
+.hero-stats{display:flex;justify-content:center;margin-top:28px;border-top:1px solid var(--border-soft);padding-top:22px;flex-wrap:wrap}
+.hero-stat{flex:1;min-width:90px;text-align:center;padding:0 16px;border-right:1px solid var(--border-soft)}
+.hero-stat:last-child{border-right:none}
+.hero-stat .num{font-size:20px;font-weight:700;color:var(--text)}
+.hero-stat .lbl{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px}
+
+/* ── FILTERS ── */
+.filters-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+[dir="rtl"] .filters-wrap{flex-direction:row-reverse}
+.filter-chip{padding:6px 16px;border-radius:20px;border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:var(--text-3);font-family:inherit;transition:all .18s}
+.filter-chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.filter-chip:hover:not(.active){border-color:var(--green);color:var(--green)}
+
+/* ── DOCTORS GRID ── */
+.page-content{max-width:1200px;margin:0 auto;padding:24px}
+.doctors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+.doctor-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm)}
+.doctor-card:hover{border-color:var(--green);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.doc-head{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+[dir="rtl"] .doc-head{flex-direction:row-reverse;text-align:right}
+.avatar{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;border:1.5px solid var(--border)}
+.doc-meta h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.doc-spec{font-size:12px;color:var(--text-3);margin-bottom:5px}
+.stars-row{display:flex;align-items:center;gap:5px}
+.stars{color:#d97706;font-size:12px}
+.note{font-size:11px;color:var(--text-4);font-weight:500}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+[dir="rtl"] .badges{flex-direction:row-reverse}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.b-green{background:var(--green-light);color:var(--green);border:1px solid #c3e6cc}
+.b-blue{background:var(--blue-light);color:var(--blue);border:1px solid #c5d9f1}
+.b-red{background:var(--red-light);color:var(--red);border:1px solid #f5c6c2}
+.b-amber{background:var(--amber-light);color:var(--amber);border:1px solid #fde4b0}
+.b-purple{background:var(--purple-light);color:var(--purple);border:1px solid #d4c5f9}
+.b-gray{background:#f1f4f8;color:var(--text-3);border:1px solid var(--border)}
+.doc-foot{border-top:1px solid var(--border-soft);padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+[dir="rtl"] .doc-foot{flex-direction:row-reverse}
+.price{font-size:16px;font-weight:700;color:var(--text)}
+.price span{font-size:11px;color:var(--text-4);font-weight:400}
+.btn-rdv{background:var(--green);color:#fff;border:none;padding:8px 18px;border-radius:var(--radius-xs);cursor:pointer;font-size:13px;font-family:inherit;font-weight:600;transition:background .18s}
+.btn-rdv:hover{background:var(--green-mid)}
+.empty-state{text-align:center;padding:56px 20px;color:var(--text-3)}
+.empty-icon{font-size:36px;margin-bottom:12px;opacity:.4}
+
+/* ── DASHBOARD ── */
+.dash-wrap{max-width:960px;margin:0 auto;padding:24px}
+.dash-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.dash-title{font-size:20px;font-weight:700;color:var(--text);margin-bottom:3px}
+.dash-sub{font-size:13px;color:var(--text-3)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:18px 16px;box-shadow:var(--shadow-sm);border-left:4px solid var(--green)}
+.stat-num{font-size:26px;font-weight:700;margin-bottom:4px}
+.stat-lbl{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;font-weight:500}
+.tabs-row{display:flex;border-bottom:2px solid var(--border-soft);margin-bottom:20px;gap:0;overflow-x:auto}
+[dir="rtl"] .tabs-row{flex-direction:row-reverse}
+.tab{padding:10px 20px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text-3);border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;background:transparent;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:all .18s}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+.section-label{font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-soft)}
+.rdv-list{display:flex;flex-direction:column;gap:10px}
+.rdv-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);transition:border-color .18s}
+[dir="rtl"] .rdv-item{flex-direction:row-reverse;text-align:right}
+.rdv-item:hover{border-color:var(--green)}
+.rdv-icon{width:40px;height:40px;background:var(--green-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.rdv-info{flex:1}
+.rdv-info h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.rdv-info p{font-size:12px;color:var(--text-3)}
+.rdv-right{flex-shrink:0;display:flex;gap:6px;align-items:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.cal-cell{text-align:center;padding:8px 4px;font-size:12px;border-radius:6px;cursor:pointer;transition:all .15s;font-weight:500}
+.cal-cell.hdr{color:var(--text-3);font-size:11px;font-weight:600;cursor:default;padding:4px}
+.cal-cell.avail{background:var(--green-light);color:var(--green)}
+.cal-cell.busy{background:var(--red-light);color:var(--red)}
+.cal-cell.today{background:var(--green);color:#fff;font-weight:700}
+.cal-cell.empty{opacity:0;cursor:default}
+.cal-legend{display:flex;gap:16px;font-size:11px;color:var(--text-3);margin-bottom:20px;flex-wrap:wrap}
+.cal-legend span{display:flex;align-items:center;gap:5px}
+.leg-dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+[dir="rtl"] .bar-row{flex-direction:row-reverse}
+.bar-lbl{font-size:12px;color:var(--text-3);min-width:70px;font-weight:500}
+.bar-track{flex:1;background:var(--bg);border-radius:4px;height:22px;overflow:hidden;border:1px solid var(--border-soft)}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:600;color:#fff}
+.bar-val{font-size:12px;color:var(--text-3);min-width:60px;text-align:right}
+.table-wrap{overflow-x:auto;border:1.5px solid var(--border);border-radius:var(--radius-sm)}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{text-align:left;padding:10px 14px;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;background:var(--bg-soft);border-bottom:1.5px solid var(--border)}
+[dir="rtl"] .admin-table th{text-align:right}
+.admin-table td{padding:12px 14px;border-bottom:1px solid var(--border-soft);color:var(--text);vertical-align:middle}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:var(--green-pale)}
+.action-btns{display:flex;gap:6px}
+.btn-sm{padding:4px 12px;border-radius:6px;border:none;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600;transition:opacity .15s}
+.btn-sm:hover{opacity:.8}
+.btn-ok{background:var(--green-light);color:var(--green)}
+.btn-no{background:var(--red-light);color:var(--red)}
+
+/* ── PATIENT DASHBOARD ── */
+.patient-section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:600px){.patient-section{grid-template-columns:1fr}}
+.info-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:18px;box-shadow:var(--shadow-sm)}
+.info-card h3{font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:12px}
+.info-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid var(--border-soft)}
+.info-row:last-child{border-bottom:none}
+[dir="rtl"] .info-row{flex-direction:row-reverse}
+.info-row .lbl{color:var(--text-3)}
+.info-row .val{font-weight:500;color:var(--text)}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(15,28,46,0.45);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px}
+.modal{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-md)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.modal h2{font-size:16px;font-weight:700;color:var(--text);line-height:1.3}
+.modal-close{background:none;border:none;cursor:pointer;font-size:22px;color:var(--text-4);line-height:1;padding:0 4px;transition:color .15s}
+.modal-close:hover{color:var(--text)}
+.steps-row{display:flex;margin-bottom:24px;border-bottom:2px solid var(--border-soft)}
+[dir="rtl"] .steps-row{flex-direction:row-reverse}
+.step-lbl{flex:1;text-align:center;font-size:11px;font-weight:600;padding:8px 4px;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--text-4);transition:all .2s}
+.step-lbl.active{border-color:var(--green);color:var(--green)}
+.step-lbl.done{border-color:#c3e6cc;color:var(--green-mid)}
+.slot-hint{font-size:12px;color:var(--text-3);margin-bottom:8px}
+.slot-day{font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px}
+.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
+.slot{padding:10px;text-align:center;border:1.5px solid var(--border);border-radius:var(--radius-xs);cursor:pointer;font-size:13px;font-weight:500;color:var(--text-2);background:var(--white);transition:all .15s;font-family:inherit}
+.slot.taken{background:var(--bg);color:var(--text-4);cursor:not-allowed;font-weight:400}
+.slot:not(.taken):hover,.slot.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.fgroup{margin-bottom:14px}
+.fgroup label{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--radius-xs);font-size:13px;font-family:inherit;background:var(--white);color:var(--text);outline:none;transition:border .18s}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:var(--text-4)}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--green)}
+.fgroup textarea{height:78px;resize:none}
+.sum-box{background:var(--bg-soft);border:1.5px solid var(--border-soft);border-radius:var(--radius-xs);padding:14px;margin:12px 0}
+.sum-row{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;color:var(--text-3)}
+[dir="rtl"] .sum-row{flex-direction:row-reverse}
+.sum-row.tot{font-weight:700;color:var(--text);border-top:1px solid var(--border);margin-top:8px;padding-top:10px;font-size:15px}
+.mactions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+[dir="rtl"] .mactions{flex-direction:row-reverse}
+.btn-back{background:transparent;border:1.5px solid var(--border);padding:9px 18px;border-radius:var(--radius-xs);cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;color:var(--text-2);transition:all .18s}
+.btn-back:hover{border-color:var(--text-3)}
+.btn-next,.btn-pay{background:var(--green);color:#fff;border:none;padding:9px 22px;border-radius:var(--radius-xs);cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;transition:background .18s}
+.btn-next:hover,.btn-pay:hover{background:var(--green-mid)}
+.success-wrap{text-align:center;padding:8px 0}
+.success-circle{width:64px;height:64px;background:var(--green-light);border:2px solid #c3e6cc;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.success-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px}
+.success-sub{font-size:13px;color:var(--text-3);margin-bottom:16px;line-height:1.6}
+.notif-bar{background:var(--green-light);border:1px solid #c3e6cc;border-radius:var(--radius-xs);padding:10px 14px;font-size:12px;font-weight:500;color:var(--green);display:flex;align-items:center;gap:6px;margin-top:12px}
+
+/* ── FOOTER ── */
+.footer{background:var(--white);border-top:1px solid var(--border);padding:16px 24px;text-align:center;font-size:12px;color:var(--text-3);margin-top:40px}
+.footer strong{color:var(--green);font-weight:700}
+
+@media(max-width:640px){
+  .hero{padding:28px 16px 24px}
+  .hero h1{font-size:22px}
+  .search-row{flex-direction:column}
+  .search-row input,.search-row select,.btn-search{width:100%}
+  .page-content{padding:14px}
+  .doctors-grid{grid-template-columns:1fr}
+  .modal{padding:20px}
+  .dash-wrap{padding:14px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:0}
+  .header{padding:0 14px}
+  .role-cards{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <div class="lang-flags">
+    <button class="lang-btn active" onclick="setLang('fr')">🇫🇷 Français</button>
+    <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+    <button class="lang-btn" onclick="setLang('ar')">🇩🇿 العربية</button>
+  </div>
+  <span id="lang-label-top">Langue active : Français</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo" onclick="goHome()">
+    <div class="logo-mark"><div class="logo-cross"></div></div>
+    <div>
+      <div class="logo-name">Tabibi <span style="color:var(--green)">🇩🇿</span></div>
+      <div class="logo-sub-txt" id="logo-sub">طبيبي — المنصة الطبية</div>
+    </div>
+  </div>
+  <!-- USER AREA -->
+  <div class="user-area" id="user-area">
+    <button class="btn-login-header" onclick="showLogin()" id="btn-login-hdr">Connexion</button>
+  </div>
+</div>
+
+<!-- ADMIN NAV (only shown for admin) -->
+<div class="admin-nav" id="admin-nav" style="display:none">
+  <button class="tab active" onclick="switchAdminTab(0,this)">Tableau de bord</button>
+  <button class="tab" onclick="switchAdminTab(1,this)">Validations</button>
+  <button class="tab" onclick="switchAdminTab(2,this)">Avis patients</button>
+  <button class="tab" onclick="switchAdminTab(3,this)">Abonnements</button>
+  <button class="tab" onclick="switchAdminTab(4,this)">Recherche</button>
+</div>
+
+<!-- ====== LOGIN PAGE ====== -->
+<div id="page-login" style="display:none">
+  <div class="login-page">
+    <div class="login-hero">
+      <div class="login-logo"><div class="login-logo-cross"></div></div>
+      <h1 id="login-title">Connexion à Tabibi</h1>
+      <p id="login-sub">Sélectionnez votre type de compte</p>
+    </div>
+
+    <!-- Role selection -->
+    <div class="role-cards" id="role-cards">
+      <div class="role-card" onclick="selectRole('patient')">
+        <div class="role-icon" style="background:#e8f0fb">🧑‍⚕️</div>
+        <h3 id="role-patient-lbl">Patient</h3>
+        <p id="role-patient-sub">Prenez vos rendez-vous</p>
+      </div>
+      <div class="role-card" onclick="selectRole('medecin')">
+        <div class="role-icon" style="background:var(--green-light)">👨‍⚕️</div>
+        <h3 id="role-medecin-lbl">Médecin</h3>
+        <p id="role-medecin-sub">Gérez vos consultations</p>
+      </div>
+      <div class="role-card" onclick="selectRole('admin')">
+        <div class="role-icon" style="background:var(--purple-light)">🛡️</div>
+        <h3 id="role-admin-lbl">Administrateur</h3>
+        <p id="role-admin-sub">Gérez la plateforme</p>
+      </div>
+    </div>
+
+    <!-- Login form -->
+    <div class="login-form-box" id="login-form-box" style="display:none">
+      <h2 id="login-form-title">Connexion</h2>
+      <div class="role-badge" id="login-role-badge"></div>
+      <div class="login-hint" id="login-hint"></div>
+      <div class="fgroup">
+        <label id="login-email-lbl">Adresse e-mail</label>
+        <input type="email" id="login-email" placeholder="votre@email.com">
+      </div>
+      <div class="fgroup">
+        <label id="login-pass-lbl">Mot de passe</label>
+        <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="login-err" id="login-err">Email ou mot de passe incorrect.</div>
+      <button class="btn-login" onclick="doLogin()" id="btn-do-login">Se connecter</button>
+      <button class="back-to-roles" onclick="showRoles()" id="btn-back-roles">← Retour au choix du compte</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== HOME / SEARCH (public) ====== -->
+<div id="page-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker"><span class="hero-dot"></span><span id="hero-kicker-txt">2 400+ médecins certifiés en Algérie</span></div>
+      <h1 id="hero-title">Trouvez votre <em>médecin</em> en Algérie</h1>
+      <p id="hero-sub-txt">Réservez en ligne 24h/24 auprès de médecins certifiés dans les 48 wilayas.</p>
+      <div class="search-row">
+        <input type="text" id="search-q" placeholder="Spécialité ou nom..." oninput="render()">
+        <select id="search-ville" onchange="render()">
+          <option value="" id="opt-all">Toutes les wilayas</option>
+          <option>Alger</option><option>Oran</option><option>Constantine</option>
+          <option>Annaba</option><option>Blida</option><option>Sétif</option>
+          <option>Tlemcen</option><option>Batna</option>
+        </select>
+        <button class="btn-search" onclick="render()" id="btn-search-lbl">Rechercher</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">2 418</div><div class="lbl" id="hs1">Médecins</div></div>
+        <div class="hero-stat"><div class="num">48</div><div class="lbl" id="hs2">Wilayas</div></div>
+        <div class="hero-stat"><div class="num">18k+</div><div class="lbl" id="hs3">Patients</div></div>
+        <div class="hero-stat"><div class="num">4.8★</div><div class="lbl" id="hs4">Note moy.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="filters-wrap" id="filters-bar"></div>
+  <div class="page-content"><div class="doctors-grid" id="grid"></div></div>
+</div>
+
+<!-- ====== PATIENT DASHBOARD ====== -->
+<div id="page-patient" style="display:none">
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <div>
+        <div class="dash-title" id="pat-title">Mon espace patient</div>
+        <div class="dash-sub" id="pat-sub">Bonjour, Amina Benali</div>
+      </div>
+      <span class="badge b-blue">Patient</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card" style="border-left-color:var(--blue)"><div class="stat-num" style="color:var(--blue)" id="pat-s1">3</div><div class="stat-lbl" id="pat-sl1">RDV à venir</div></div>
+      <div class="stat-card" style="border-left-color:var(--green)"><div class="stat-num" style="color:var(--green)" id="pat-s2">12</div><div class="stat-lbl" id="pat-sl2">RDV passés</div></div>
+      <div class="stat-card" style="border-left-color:var(--amber)"><div class="stat-num" style="color:var(--amber)" id="pat-s3">4</div><div class="stat-lbl" id="pat-sl3">Médecins consultés</div></div>
+    </div>
+    <div class="patient-section">
+      <div class="info-card">
+        <h3 id="pat-info-title">Informations personnelles</h3>
+        <div class="info-row"><span class="lbl" id="pi1">Nom complet</span><span class="val">Amina Benali</span></div>
+        <div class="info-row"><span class="lbl" id="pi2">Date de naissance</span><span class="val">12/04/1990</span></div>
+        <div class="info-row"><span class="lbl" id="pi3">Téléphone</span><span class="val">0550 123 456</span></div>
+        <div class="info-row"><span class="lbl" id="pi4">Wilaya</span><span class="val">Alger</span></div>
+        <div class="info-row"><span class="lbl" id="pi5">Assurance</span><span class="val">CNAS</span></div>
+      </div>
+      <div class="info-card">
+        <h3 id="pat-health-title">Dossier médical</h3>
+        <div class="info-row"><span class="lbl" id="ph1">Groupe sanguin</span><span class="val">A+</span></div>
+        <div class="info-row"><span class="lbl" id="ph2">Allergies</span><span class="val">Pénicilline</span></div>
+        <div class="info-row"><span class="lbl" id="ph3">Antécédents</span><span class="val">Hypertension</span></div>
+        <div class="info-row"><span class="lbl" id="ph4">Dernier RDV</span><span class="val">07 Mai 2025</span></div>
+      </div>
+    </div>
+    <div class="section-label" id="pat-rdv-label">Mes rendez-vous</div>
+    <div class="rdv-list">
+      <div class="rdv-item"><div class="rdv-icon">📅</div><div class="rdv-info"><h4>Dr. Karim Benali — Cardiologue</h4><p>14 Mai 2025, 09:00 · Consultation cardiaque</p></div><div class="rdv-right"><span class="badge b-blue" id="pat-rdv-s1">Confirmé</span></div></div>
+      <div class="rdv-item"><div class="rdv-icon">📅</div><div class="rdv-info"><h4>Dr. Yacine Djalout — Pédiatre</h4><p>21 Mai 2025, 14:30 · Vaccination</p></div><div class="rdv-right"><span class="badge b-amber" id="pat-rdv-s2">En attente</span></div></div>
+      <div class="rdv-item"><div class="rdv-icon">✅</div><div class="rdv-info"><h4>Dr. Amira Kaci — Dermatologue</h4><p>07 Mai 2025, 10:00 · Examen cutané</p></div><div class="rdv-right"><span class="badge b-green" id="pat-rdv-s3">Terminé</span></div></div>
+    </div>
+    <div style="margin-top:20px">
+      <button class="btn-rdv" onclick="goHome()" id="pat-new-rdv-btn">+ Prendre un nouveau RDV</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MEDECIN DASHBOARD ====== -->
+<div id="page-medecin" style="display:none">
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <div>
+        <div class="dash-title" id="med-title">Tableau de bord Médecin</div>
+        <div class="dash-sub">Dr. Karim Benali · Cardiologue · Alger Centre</div>
+      </div>
+      <span class="badge b-green" id="cert-badge">✓ Certifié Tabibi</span>
+    </div>
+    <div class="stat-grid" id="med-stats"></div>
+    <div class="tabs-row" id="med-tabs"></div>
+    <div id="med-content"></div>
+  </div>
+</div>
+
+<!-- ====== ADMIN DASHBOARD ====== -->
+<div id="page-admin" style="display:none">
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <div>
+        <div class="dash-title" id="admin-title">Panneau d'administration</div>
+        <div class="dash-sub" id="admin-sub">Tabibi — Accès complet à la plateforme</div>
+      </div>
+      <span class="badge b-purple">🛡️ Admin</span>
+    </div>
+    <div id="admin-content"></div>
+  </div>
+</div>
+
+<!-- MODAL RDV -->
+<div class="modal-bg" id="modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-inner">
+    <div class="modal-head">
+      <h2 id="modal-h2">Prendre un rendez-vous</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="steps-row" id="steps-row"></div>
+    <div id="step-content"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Tabibi</strong> &nbsp;·&nbsp; طبيبي &nbsp;·&nbsp; 🇩🇿 &nbsp;·&nbsp; Plateforme médicale algérienne &nbsp;·&nbsp; © 2025
+</div>
+
+<script>
+/* ===========================
+   DATA & TRANSLATIONS
+   =========================== */
+const ACCOUNTS={
+  patient: {email:"patient@tabibi.dz", pass:"patient123", role:"patient"},
+  medecin: {email:"medecin@tabibi.dz", pass:"medecin123", role:"medecin"},
+  admin:   {email:"admin@tabibi.dz",   pass:"admin123",   role:"admin"},
+};
+const ROLE_COLORS={patient:"b-blue",medecin:"b-green",admin:"b-purple"};
+const ROLE_ICONS={patient:"🧑‍⚕️",medecin:"👨‍⚕️",admin:"🛡️"};
+
+const T={
+  fr:{
+    langLabel:"Langue active : Français",logoSub:"طبيبي — المنصة الطبية",
+    btnLogin:"Connexion",btnLogout:"Déconnexion",
+    loginTitle:"Connexion à Tabibi",loginSub:"Sélectionnez votre type de compte",
+    rolePatient:"Patient",rolePatientSub:"Prenez vos rendez-vous",
+    roleMed:"Médecin",roleMedSub:"Gérez vos consultations",
+    roleAdmin:"Administrateur",roleAdminSub:"Gérez la plateforme",
+    loginEmailLbl:"Adresse e-mail",loginPassLbl:"Mot de passe",
+    loginErr:"Email ou mot de passe incorrect.",btnDoLogin:"Se connecter",backRoles:"← Retour",
+    hints:{
+      patient:"Demo : <strong>patient@tabibi.dz</strong> / <strong>patient123</strong>",
+      medecin:"Demo : <strong>medecin@tabibi.dz</strong> / <strong>medecin123</strong>",
+      admin:"Demo : <strong>admin@tabibi.dz</strong> / <strong>admin123</strong>",
+    },
+    kickerTxt:"2 400+ médecins certifiés en Algérie",
+    heroTitle:"Trouvez votre <em>médecin</em> en Algérie",
+    heroSub:"Réservez en ligne 24h/24 auprès de médecins certifiés dans les 48 wilayas.",
+    searchPh:"Spécialité ou nom...",allCities:"Toutes les wilayas",btnSearch:"Rechercher",
+    hs1:"Médecins",hs2:"Wilayas",hs3:"Patients",hs4:"Note moy.",
+    filters:["Tous","Cardiologue","Dermatologue","Pédiatre","Généraliste","Urgences"],
+    cert:"Certifié",urg:"Urgences",dispo:"Disponible",rdvBtn:"Prendre RDV",perC:"/ consult.",da:"DA",noRes:"Aucun médecin trouvé.",
+    patTitle:"Mon espace patient",patSub:"Bonjour, Amina Benali",
+    patS1:"RDV à venir",patS2:"RDV passés",patS3:"Médecins consultés",
+    patInfoTitle:"Informations personnelles",patHealthTitle:"Dossier médical",
+    pi1:"Nom complet",pi2:"Date de naissance",pi3:"Téléphone",pi4:"Wilaya",pi5:"Assurance",
+    ph1:"Groupe sanguin",ph2:"Allergies",ph3:"Antécédents",ph4:"Dernier RDV",
+    patRdvLabel:"Mes rendez-vous",patRdvS1:"Confirmé",patRdvS2:"En attente",patRdvS3:"Terminé",
+    patNewRdv:"+ Prendre un nouveau RDV",
+    medTitle:"Tableau de bord Médecin",certBadge:"✓ Certifié Tabibi",
+    medStats:[{n:"28",l:"RDV ce mois",c:"var(--green)",bc:"var(--green)"},{n:"140 000",l:"Revenus (DA)",c:"var(--blue)",bc:"var(--blue)"},{n:"4.8",l:"Note / 5",c:"var(--amber)",bc:"var(--amber)"},{n:"3",l:"En attente",c:"var(--red)",bc:"var(--red)"}],
+    medTabs:["Agenda","Rendez-vous","Statistiques"],
+    calTitle:"Disponibilités — Mai 2025",calDays:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],
+    rdvSec:"Consultations du jour",
+    medRdvs:[{p:"Mme Saïda Rahmani",t:"09:00",m:"Consultation cardiaque",s:"Confirmé",sc:"b-blue",u:true},{p:"M. Yacine Djalout",t:"10:30",m:"Suivi post-opératoire",s:"Terminé",sc:"b-green",u:false},{p:"M. Farouk Meddah",t:"14:00",m:"Électrocardiogramme",s:"En attente",sc:"b-amber",u:false}],
+    revTitle:"Revenus par semaine (DA)",revBars:[["Sem. 1","65","26 000 DA"],["Sem. 2","85","34 000 DA"],["Sem. 3","50","20 000 DA"],["Sem. 4","100","40 000 DA"]],
+    specTitle:"Répartition des consultations",specBars:[["Cardiologie","70","14 RDV"],["Suivi","40","8 RDV"],["ECG","30","6 RDV"]],
+    adminTitle:"Panneau d'administration",adminSub:"Tabibi — Accès complet à la plateforme",
+    adminTabs:["Vue générale","Validations","Avis patients","Abonnements","Recherche"],
+    adminOverviewStats:[{n:"2 418",l:"Médecins inscrits",c:"var(--green)"},{n:"18 942",l:"Patients inscrits",c:"var(--blue)"},{n:"342",l:"RDV aujourd'hui",c:"var(--amber)"},{n:"12",l:"Comptes à valider",c:"var(--red)"}],
+    valTitle:"Médecins en attente de validation",valCols:["Médecin","Spécialité","Ville","Dossier","Action"],
+    valRows:[["Dr. Amira Kaci","Dermatologue","Oran","3 docs"],["Dr. Hocine Bouzid","Pédiatre","Constantine","2 docs"],["Dr. Nadia Saïd","Cardiologue","Alger","4 docs"]],
+    approve:"Valider",reject:"Rejeter",
+    avisTitle:"Modération des avis",avisCols:["Patient","Médecin","Note","Commentaire","Action"],
+    avisRows:[["A. Mansouri","Dr. Benali","★★★★★","Excellent médecin, très professionnel"],["M. Cherif","Dr. Kaci","★★","Attente trop longue, 45 min"]],
+    publish:"Publier",hide:"Masquer",
+    aboTitle:"Abonnements médecins",aboStats:[{n:"1 840",l:"Mensuel",c:"var(--green)"},{n:"578",l:"Annuel",c:"var(--blue)"},{n:"9,2 M",l:"DA / mois",c:"var(--amber)"}],
+    aboCols:["Médecin","Plan","Ville","Échéance","Statut"],
+    aboRows:[["Dr. Benali K.","Mensuel — 5 000 DA","Alger","31 Mai 2025","Actif","b-green"],["Dr. Rahmani S.","Annuel — 54 000 DA","Oran","12 Jan 2026","Actif","b-green"],["Dr. Tlemceni O.","Mensuel — 5 000 DA","Blida","02 Mai 2025","Expiré","b-red"]],
+    modalTitle:"Prendre un rendez-vous",
+    steps:["1 — Créneau","2 — Informations","3 — Confirmation"],
+    slotHint:"Sélectionnez un créneau disponible",slotDay:"Mercredi 7 Mai 2025",taken:"Pris",
+    motif:"Motif de consultation",motifPh:"Décrivez brièvement vos symptômes...",
+    cType:"Type",cTypes:["Première consultation","Suivi","Urgence"],
+    ins:"Assurance",insOpts:["CNAS","CASNOS","Autre","Aucune"],
+    sumCons:"Consultation",sumTot:"Total à payer",
+    cancel:"Annuler",back:"← Retour",nextBtn:"Suivant →",payBtn:"Confirmer et payer",closeBtn:"Fermer",
+    okTitle:"Rendez-vous confirmé",okSub:"Un SMS de confirmation a été envoyé à votre numéro algérien.",
+    cDoc:"Médecin",cSp:"Spécialité",cDate:"Date",cMt:"Montant",cDay:"Mer. 7 Mai 2025",
+    notif:"📱 SMS et e-mail de confirmation envoyés.",
+  },
+  en:{
+    langLabel:"Active language: English",logoSub:"طبيبي — Medical Platform",
+    btnLogin:"Login",btnLogout:"Logout",
+    loginTitle:"Login to Tabibi",loginSub:"Select your account type",
+    rolePatient:"Patient",rolePatientSub:"Book your appointments",
+    roleMed:"Doctor",roleMedSub:"Manage your consultations",
+    roleAdmin:"Administrator",roleAdminSub:"Manage the platform",
+    loginEmailLbl:"Email address",loginPassLbl:"Password",
+    loginErr:"Incorrect email or password.",btnDoLogin:"Log in",backRoles:"← Back",
+    hints:{
+      patient:"Demo: <strong>patient@tabibi.dz</strong> / <strong>patient123</strong>",
+      medecin:"Demo: <strong>medecin@tabibi.dz</strong> / <strong>medecin123</strong>",
+      admin:"Demo: <strong>admin@tabibi.dz</strong> / <strong>admin123</strong>",
+    },
+    kickerTxt:"2,400+ certified doctors in Algeria",
+    heroTitle:"Find your <em>doctor</em> in Algeria",
+    heroSub:"Book online 24/7 with certified doctors across all 48 wilayas.",
+    searchPh:"Specialty or name...",allCities:"All wilayas",btnSearch:"Search",
+    hs1:"Doctors",hs2:"Wilayas",hs3:"Patients",hs4:"Avg. rating",
+    filters:["All","Cardiologist","Dermatologist","Pediatrician","GP","Emergency"],
+    cert:"Certified",urg:"Emergency",dispo:"Available",rdvBtn:"Book appointment",perC:"/ consult.",da:"DA",noRes:"No doctors found.",
+    patTitle:"My patient space",patSub:"Hello, Amina Benali",
+    patS1:"Upcoming appts.",patS2:"Past appts.",patS3:"Doctors seen",
+    patInfoTitle:"Personal information",patHealthTitle:"Medical file",
+    pi1:"Full name",pi2:"Date of birth",pi3:"Phone",pi4:"Wilaya",pi5:"Insurance",
+    ph1:"Blood type",ph2:"Allergies",ph3:"Medical history",ph4:"Last appointment",
+    patRdvLabel:"My appointments",patRdvS1:"Confirmed",patRdvS2:"Pending",patRdvS3:"Done",
+    patNewRdv:"+ Book a new appointment",
+    medTitle:"Doctor Dashboard",certBadge:"✓ Tabibi Certified",
+    medStats:[{n:"28",l:"Appts. this month",c:"var(--green)",bc:"var(--green)"},{n:"140,000",l:"Revenue (DA)",c:"var(--blue)",bc:"var(--blue)"},{n:"4.8",l:"Rating / 5",c:"var(--amber)",bc:"var(--amber)"},{n:"3",l:"Pending",c:"var(--red)",bc:"var(--red)"}],
+    medTabs:["Agenda","Appointments","Statistics"],
+    calTitle:"Availability — May 2025",calDays:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+    rdvSec:"Today's consultations",
+    medRdvs:[{p:"Ms. Saïda Rahmani",t:"09:00",m:"Cardiac consultation",s:"Confirmed",sc:"b-blue",u:true},{p:"Mr. Yacine Djalout",t:"10:30",m:"Post-op follow-up",s:"Done",sc:"b-green",u:false},{p:"Mr. Farouk Meddah",t:"14:00",m:"ECG",s:"Pending",sc:"b-amber",u:false}],
+    revTitle:"Weekly revenue (DA)",revBars:[["Wk 1","65","26,000 DA"],["Wk 2","85","34,000 DA"],["Wk 3","50","20,000 DA"],["Wk 4","100","40,000 DA"]],
+    specTitle:"Consultation breakdown",specBars:[["Cardiology","70","14 appts"],["Follow-up","40","8 appts"],["ECG","30","6 appts"]],
+    adminTitle:"Administration Panel",adminSub:"Tabibi — Full platform access",
+    adminTabs:["Overview","Validations","Reviews","Subscriptions","Search"],
+    adminOverviewStats:[{n:"2,418",l:"Registered doctors",c:"var(--green)"},{n:"18,942",l:"Registered patients",c:"var(--blue)"},{n:"342",l:"Appts. today",c:"var(--amber)"},{n:"12",l:"Accounts to validate",c:"var(--red)"}],
+    valTitle:"Doctors pending validation",valCols:["Doctor","Specialty","City","File","Action"],
+    valRows:[["Dr. Amira Kaci","Dermatologist","Oran","3 docs"],["Dr. Hocine Bouzid","Pediatrician","Constantine","2 docs"],["Dr. Nadia Said","Cardiologist","Algiers","4 docs"]],
+    approve:"Approve",reject:"Reject",
+    avisTitle:"Review moderation",avisCols:["Patient","Doctor","Rating","Comment","Action"],
+    avisRows:[["A. Mansouri","Dr. Benali","★★★★★","Excellent, very professional"],["M. Cherif","Dr. Kaci","★★","Waiting time too long"]],
+    publish:"Publish",hide:"Hide",
+    aboTitle:"Doctor subscriptions",aboStats:[{n:"1,840",l:"Monthly",c:"var(--green)"},{n:"578",l:"Annual",c:"var(--blue)"},{n:"9.2M",l:"DA / month",c:"var(--amber)"}],
+    aboCols:["Doctor","Plan","City","Expiry","Status"],
+    aboRows:[["Dr. Benali K.","Monthly — 5,000 DA","Algiers","May 31 2025","Active","b-green"],["Dr. Rahmani S.","Annual — 54,000 DA","Oran","Jan 12 2026","Active","b-green"],["Dr. Tlemceni O.","Monthly — 5,000 DA","Blida","May 2 2025","Expired","b-red"]],
+    modalTitle:"Book an appointment",
+    steps:["1 — Slot","2 — Information","3 — Confirmation"],
+    slotHint:"Select an available slot",slotDay:"Wednesday, May 7 2025",taken:"Taken",
+    motif:"Reason for visit",motifPh:"Briefly describe your symptoms...",
+    cType:"Type",cTypes:["First visit","Follow-up","Emergency"],
+    ins:"Insurance",insOpts:["CNAS","CASNOS","Other","None"],
+    sumCons:"Consultation",sumTot:"Total to pay",
+    cancel:"Cancel",back:"← Back",nextBtn:"Next →",payBtn:"Confirm & Pay",closeBtn:"Close",
+    okTitle:"Appointment confirmed",okSub:"A confirmation SMS has been sent to your number.",
+    cDoc:"Doctor",cSp:"Specialty",cDate:"Date",cMt:"Amount",cDay:"Wed. May 7 2025",
+    notif:"📱 Confirmation SMS and email sent.",
+  },
+  ar:{
+    langLabel:"اللغة النشطة: العربية",logoSub:"طبيبي — المنصة الطبية",
+    btnLogin:"تسجيل الدخول",btnLogout:"خروج",
+    loginTitle:"تسجيل الدخول إلى طبيبي",loginSub:"اختر نوع حسابك",
+    rolePatient:"مريض",rolePatientSub:"احجز مواعيدك",
+    roleMed:"طبيب",roleMedSub:"أدر استشاراتك",
+    roleAdmin:"مدير",roleAdminSub:"أدر المنصة",
+    loginEmailLbl:"البريد الإلكتروني",loginPassLbl:"كلمة المرور",
+    loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة.",btnDoLogin:"دخول",backRoles:"→ رجوع",
+    hints:{
+      patient:"تجريبي: <strong>patient@tabibi.dz</strong> / <strong>patient123</strong>",
+      medecin:"تجريبي: <strong>medecin@tabibi.dz</strong> / <strong>medecin123</strong>",
+      admin:"تجريبي: <strong>admin@tabibi.dz</strong> / <strong>admin123</strong>",
+    },
+    kickerTxt:"أكثر من 2400 طبيب معتمد في الجزائر",
+    heroTitle:"ابحث عن <em>طبيبك</em> في الجزائر",
+    heroSub:"احجز أونلاين 24/7 مع أطباء معتمدين في 48 ولاية.",
+    searchPh:"التخصص أو الاسم...",allCities:"كل الولايات",btnSearch:"بحث",
+    hs1:"طبيب",hs2:"ولاية",hs3:"مريض",hs4:"التقييم",
+    filters:["الكل","قلب وأوعية","جلدية","أطفال","طب عام","طوارئ"],
+    cert:"معتمد",urg:"طوارئ",dispo:"متاح",rdvBtn:"حجز موعد",perC:"/ استشارة",da:"دج",noRes:"لا يوجد طبيب.",
+    patTitle:"مساحتي كمريض",patSub:"مرحباً، أمينة بن علي",
+    patS1:"مواعيد قادمة",patS2:"مواعيد سابقة",patS3:"أطباء تمت زيارتهم",
+    patInfoTitle:"المعلومات الشخصية",patHealthTitle:"الملف الطبي",
+    pi1:"الاسم الكامل",pi2:"تاريخ الميلاد",pi3:"الهاتف",pi4:"الولاية",pi5:"التأمين",
+    ph1:"فصيلة الدم",ph2:"الحساسية",ph3:"السوابق المرضية",ph4:"آخر موعد",
+    patRdvLabel:"مواعيدي",patRdvS1:"مؤكد",patRdvS2:"قيد الانتظار",patRdvS3:"منتهي",
+    patNewRdv:"+ حجز موعد جديد",
+    medTitle:"لوحة تحكم الطبيب",certBadge:"✓ معتمد من طبيبي",
+    medStats:[{n:"28",l:"موعد هذا الشهر",c:"var(--green)",bc:"var(--green)"},{n:"140.000",l:"الإيرادات (دج)",c:"var(--blue)",bc:"var(--blue)"},{n:"4.8",l:"التقييم / 5",c:"var(--amber)",bc:"var(--amber)"},{n:"3",l:"قيد الانتظار",c:"var(--red)",bc:"var(--red)"}],
+    medTabs:["الأجندة","المواعيد","الإحصائيات"],
+    calTitle:"المواعيد المتاحة — مايو 2025",calDays:["الإث","الثل","الأر","الخم","الجم","السب","الأح"],
+    rdvSec:"استشارات اليوم",
+    medRdvs:[{p:"السيدة سعيدة رحماني",t:"09:00",m:"استشارة قلبية",s:"مؤكد",sc:"b-blue",u:true},{p:"السيد ياسين جلول",t:"10:30",m:"متابعة ما بعد العملية",s:"منتهي",sc:"b-green",u:false},{p:"السيد فاروق مداح",t:"14:00",m:"رسم قلب كهربائي",s:"قيد الانتظار",sc:"b-amber",u:false}],
+    revTitle:"الإيرادات الأسبوعية (دج)",revBars:[["الأسبوع 1","65","26.000"],["الأسبوع 2","85","34.000"],["الأسبوع 3","50","20.000"],["الأسبوع 4","100","40.000"]],
+    specTitle:"توزيع الاستشارات",specBars:[["قلب","70","14 موعد"],["متابعة","40","8 مواعيد"],["رسم قلب","30","6 مواعيد"]],
+    adminTitle:"لوحة الإدارة",adminSub:"طبيبي — صلاحية الوصول الكامل",
+    adminTabs:["نظرة عامة","التحقق","آراء المرضى","الاشتراكات","البحث"],
+    adminOverviewStats:[{n:"2418",l:"أطباء مسجلون",c:"var(--green)"},{n:"18942",l:"مرضى مسجلون",c:"var(--blue)"},{n:"342",l:"موعد اليوم",c:"var(--amber)"},{n:"12",l:"حسابات معلقة",c:"var(--red)"}],
+    valTitle:"أطباء قيد التحقق",valCols:["الطبيب","التخصص","المدينة","الوثائق","إجراء"],
+    valRows:[["د. أميرة كاسي","جلدية","وهران","3 وثائق"],["د. حسين بوزيد","أطفال","قسنطينة","2 وثائق"],["د. نادية سعيد","قلب","الجزائر","4 وثائق"]],
+    approve:"تحقق",reject:"رفض",
+    avisTitle:"مراجعة التقييمات",avisCols:["المريض","الطبيب","التقييم","التعليق","إجراء"],
+    avisRows:[["أ. منصوري","د. بن علي","★★★★★","طبيب ممتاز ومحترف"],["م. شريف","د. كاسي","★★","وقت انتظار طويل"]],
+    publish:"نشر",hide:"إخفاء",
+    aboTitle:"اشتراكات الأطباء",aboStats:[{n:"1840",l:"شهري",c:"var(--green)"},{n:"578",l:"سنوي",c:"var(--blue)"},{n:"9.2M",l:"دج / شهر",c:"var(--amber)"}],
+    aboCols:["الطبيب","الخطة","المدينة","انتهاء الصلاحية","الحالة"],
+    aboRows:[["د. بن علي ك.","شهري — 5000 دج","الجزائر","31 مايو 2025","نشط","b-green"],["د. رحماني س.","سنوي — 54000 دج","وهران","12 يناير 2026","نشط","b-green"],["د. تلمساني أ.","شهري — 5000 دج","البليدة","2 مايو 2025","منتهي","b-red"]],
+    modalTitle:"حجز موعد طبي",
+    steps:["1 — الوقت","2 — المعلومات","3 — التأكيد"],
+    slotHint:"اختر وقتاً متاحاً",slotDay:"الأربعاء 7 مايو 2025",taken:"محجوز",
+    motif:"سبب الاستشارة",motifPh:"صف أعراضك باختصار...",
+    cType:"النوع",cTypes:["أول زيارة","متابعة","طوارئ"],
+    ins:"التأمين",insOpts:["CNAS","CASNOS","أخرى","لا يوجد"],
+    sumCons:"الاستشارة",sumTot:"المبلغ الإجمالي",
+    cancel:"إلغاء",back:"رجوع →",nextBtn:"← التالي",payBtn:"تأكيد ودفع",closeBtn:"إغلاق",
+    okTitle:"تم تأكيد الموعد",okSub:"تم إرسال رسالة SMS إلى رقمك.",
+    cDoc:"الطبيب",cSp:"التخصص",cDate:"التاريخ",cMt:"المبلغ",cDay:"الأربعاء 7 مايو 2025",
+    notif:"📱 تم إرسال رسالة SMS والبريد الإلكتروني.",
+  }
+};
+const SPEC={fr:{c:"Cardiologue",d:"Dermatologue",p:"Pédiatre",g:"Généraliste"},en:{c:"Cardiologist",d:"Dermatologist",p:"Pediatrician",g:"GP"},ar:{c:"قلب وأوعية",d:"جلدية",p:"أطفال",g:"طب عام"}};
+const DOCS=[
+  {id:1,fr:"Dr. Karim Benali",en:"Dr. Karim Benali",ar:"د. كريم بن علي",sk:"c",v:"Alger",n:4.8,p:2500,u:false,ct:true,in:"KB",bg:"#eef4fb",tc:"#1557a0"},
+  {id:2,fr:"Dr. Amira Kaci",en:"Dr. Amira Kaci",ar:"د. أميرة كاسي",sk:"d",v:"Oran",n:4.6,p:2000,u:false,ct:true,in:"AK",bg:"#f3eefb",tc:"#5b21b6"},
+  {id:3,fr:"Dr. Yacine Djalout",en:"Dr. Yacine Djalout",ar:"د. ياسين جلول",sk:"p",v:"Constantine",n:4.9,p:1800,u:true,ct:true,in:"YD",bg:"#eef8f1",tc:"#007A23"},
+  {id:4,fr:"Dr. Nadia Saïd",en:"Dr. Nadia Said",ar:"د. نادية سعيد",sk:"c",v:"Alger",n:4.7,p:3000,u:false,ct:false,in:"NS",bg:"#faeef4",tc:"#9d174d"},
+  {id:5,fr:"Dr. Rachid Tlemceni",en:"Dr. Rachid Tlemceni",ar:"د. رشيد تلمساني",sk:"g",v:"Blida",n:4.5,p:1200,u:true,ct:true,in:"RT",bg:"#fef9ee",tc:"#92400e"},
+  {id:6,fr:"Dr. Farida Benmahmoud",en:"Dr. Farida Benmahmoud",ar:"د. فريدة بن محمود",sk:"d",v:"Annaba",n:4.3,p:2200,u:false,ct:true,in:"FB",bg:"#eef9f8",tc:"#0f766e"},
+  {id:7,fr:"Dr. Sofiane Meziane",en:"Dr. Sofiane Meziane",ar:"د. سفيان مزيان",sk:"g",v:"Sétif",n:4.4,p:1000,u:false,ct:true,in:"SM",bg:"#fdf4ee",tc:"#9a3412"},
+  {id:8,fr:"Dr. Leila Bouhali",en:"Dr. Leila Bouhali",ar:"د. ليلى بوحالي",sk:"p",v:"Tlemcen",n:4.7,p:1600,u:false,ct:true,in:"LB",bg:"#eef8f1",tc:"#064e3b"},
+];
+
+let lang="fr", currentUser=null, selectedRole=null;
+let af="all", selDoc=null, step=1, selSlot="";
+let medTab=0, adminTab=0;
+const t=k=>T[lang][k]||"";
+const spec=sk=>SPEC[lang][sk]||sk;
+
+/* ── LANG ── */
+function setLang(l){
+  lang=l; const ar=l==="ar"; const dir=ar?"rtl":"ltr";
+  document.querySelectorAll("#page-login,#page-home,#page-patient,#page-medecin,#page-admin,#modal-inner").forEach(el=>el.setAttribute("dir",dir));
+  document.querySelectorAll(".lang-btn").forEach((b,i)=>b.classList.toggle("active",["fr","en","ar"][i]===l));
+  document.getElementById("lang-label-top").textContent=t("langLabel");
+  document.getElementById("logo-sub").textContent=t("logoSub");
+  updateLoginUI(); updateHeaderUI();
+  if(!currentUser){renderFilters();render();}
+  if(currentUser){
+    if(currentUser.role==="patient") renderPatient();
+    if(currentUser.role==="medecin") renderMed();
+    if(currentUser.role==="admin") renderAdmin();
+  }
+}
+
+/* ── LOGIN FLOW ── */
+function showLogin(){
+  showPage("login");
+  showRoles();
+}
+function showRoles(){
+  selectedRole=null;
+  document.getElementById("role-cards").style.display="flex";
+  document.getElementById("login-form-box").style.display="none";
+  updateLoginUI();
+}
+function selectRole(role){
+  selectedRole=role;
+  document.querySelectorAll(".role-card").forEach((c,i)=>c.classList.toggle("selected",["patient","medecin","admin"][i]===role));
+  document.getElementById("role-cards").style.display="none";
+  const fb=document.getElementById("login-form-box");
+  fb.style.display="block";
+  const badge=document.getElementById("login-role-badge");
+  const colors={patient:"b-blue",medecin:"b-green",admin:"b-purple"};
+  const names={patient:t("rolePatient"),medecin:t("roleMed"),admin:t("roleAdmin")};
+  badge.className="role-badge badge "+colors[role];
+  badge.textContent=ROLE_ICONS[role]+" "+names[role];
+  document.getElementById("login-hint").innerHTML=t("hints")[role];
+  document.getElementById("login-err").style.display="none";
+  document.getElementById("login-email").value="";
+  document.getElementById("login-pass").value="";
+  updateLoginUI();
+}
+function updateLoginUI(){
+  const d=T[lang];
+  document.getElementById("login-title").textContent=d.loginTitle;
+  document.getElementById("login-sub").textContent=d.loginSub;
+  document.getElementById("role-patient-lbl").textContent=d.rolePatient;
+  document.getElementById("role-patient-sub").textContent=d.rolePatientSub;
+  document.getElementById("role-medecin-lbl").textContent=d.roleMed;
+  document.getElementById("role-medecin-sub").textContent=d.roleMedSub;
+  document.getElementById("role-admin-lbl").textContent=d.roleAdmin;
+  document.getElementById("role-admin-sub").textContent=d.roleAdminSub;
+  document.getElementById("login-email-lbl").textContent=d.loginEmailLbl;
+  document.getElementById("login-pass-lbl").textContent=d.loginPassLbl;
+  document.getElementById("login-err").textContent=d.loginErr;
+  document.getElementById("btn-do-login").textContent=d.btnDoLogin;
+  document.getElementById("btn-back-roles").textContent=d.backRoles;
+  document.getElementById("login-form-title").textContent=d.loginTitle;
+  if(selectedRole) document.getElementById("login-hint").innerHTML=d.hints[selectedRole];
+}
+function doLogin(){
+  const email=document.getElementById("login-email").value.trim();
+  const pass=document.getElementById("login-pass").value.trim();
+  const acc=Object.values(ACCOUNTS).find(a=>a.email===email&&a.pass===pass&&a.role===selectedRole);
+  if(!acc){document.getElementById("login-err").style.display="block";return;}
+  currentUser=acc;
+  updateHeaderUI();
+  if(acc.role==="patient"){showPage("patient");renderPatient();}
+  else if(acc.role==="medecin"){showPage("medecin");renderMed();}
+  else if(acc.role==="admin"){showPage("admin");renderAdmin();document.getElementById("admin-nav").style.display="flex";}
+}
+function doLogout(){
+  currentUser=null;
+  document.getElementById("admin-nav").style.display="none";
+  adminTab=0;
+  updateHeaderUI();
+  showPage("home");
+  renderFilters();render();
+}
+function goHome(){
+  if(!currentUser){showPage("home");renderFilters();render();}
+  else if(currentUser.role==="patient"){showPage("patient");renderPatient();}
+  else if(currentUser.role==="medecin"){showPage("medecin");renderMed();}
+  else if(currentUser.role==="admin"){showPage("admin");renderAdmin();}
+}
+function updateHeaderUI(){
+  const ua=document.getElementById("user-area");
+  if(!currentUser){
+    ua.innerHTML=`<button class="btn-login-header" onclick="showLogin()" id="btn-login-hdr">${t("btnLogin")}</button>`;
+    return;
+  }
+  const roleNames={patient:t("rolePatient"),medecin:t("roleMed"),admin:t("roleAdmin")};
+  const avatarBg={patient:"#dbeafe",medecin:"#d1fae5",admin:"#ede9fe"};
+  const avatarColor={patient:"#1557a0",medecin:"#007A23",admin:"#6d28d9"};
+  const initials={patient:"AM",medecin:"KB",admin:"AD"};
+  const fullName={patient:"Amina Benali",medecin:"Dr. K. Benali",admin:"Admin"};
+  ua.innerHTML=`
+    <div class="user-pill">
+      <div class="user-avatar" style="background:${avatarBg[currentUser.role]};color:${avatarColor[currentUser.role]}">${initials[currentUser.role]}</div>
+      <div class="user-info">
+        <div class="user-name">${fullName[currentUser.role]}</div>
+        <div class="user-role">${ROLE_ICONS[currentUser.role]} ${roleNames[currentUser.role]}</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">${t("btnLogout")}</button>`;
+}
+
+/* ── PAGE SWITCHER ── */
+function showPage(p){
+  ["login","home","patient","medecin","admin"].forEach(n=>document.getElementById("page-"+n).style.display=n===p?"block":"none");
+}
+
+/* ── SEARCH / HOME ── */
+function renderFilters(){
+  document.getElementById("filters-bar").innerHTML=t("filters").map((f,i)=>
+    `<button class="filter-chip${(i===0&&af==="all")||af===f?" active":""}" onclick="setF('${i===0?"all":f}',this)">${f}</button>`).join("");
+  document.getElementById("hero-kicker-txt").textContent=t("kickerTxt");
+  document.getElementById("hero-title").innerHTML=t("heroTitle");
+  document.getElementById("hero-sub-txt").textContent=t("heroSub");
+  document.getElementById("search-q").placeholder=t("searchPh");
+  document.getElementById("opt-all").textContent=t("allCities");
+  document.getElementById("btn-search-lbl").textContent=t("btnSearch");
+  ["hs1","hs2","hs3","hs4"].forEach(id=>document.getElementById(id).textContent=t(id));
+}
+function setF(v,el){af=v;document.querySelectorAll(".filter-chip").forEach(c=>c.classList.remove("active"));el.classList.add("active");render();}
+function render(){
+  const q=document.getElementById("search-q").value.toLowerCase();
+  const v=document.getElementById("search-ville").value;
+  const ul=T[lang].filters[5];
+  const list=DOCS.filter(d=>{
+    const mQ=!q||d[lang].toLowerCase().includes(q)||spec(d.sk).toLowerCase().includes(q);
+    const mV=!v||d.v===v;
+    let mF=af==="all";
+    if(!mF&&af===ul)mF=d.u;
+    else if(!mF)mF=spec(d.sk)===af;
+    return mQ&&mV&&mF;
+  });
+  const g=document.getElementById("grid");
+  if(!list.length){g.innerHTML=`<div class="empty-state"><div class="empty-icon">🔍</div>${t("noRes")}</div>`;return;}
+  g.innerHTML=list.map(d=>`
+    <div class="doctor-card" onclick="openModal(${d.id})">
+      <div class="doc-head">
+        <div class="avatar" style="background:${d.bg};color:${d.tc}">${d.in}</div>
+        <div class="doc-meta">
+          <h3>${d[lang]}</h3>
+          <div class="doc-spec">${spec(d.sk)} · ${d.v}</div>
+          <div class="stars-row"><div class="stars">${"★".repeat(Math.round(d.n))}${"☆".repeat(5-Math.round(d.n))}</div><span class="note">${d.n}</span></div>
+        </div>
+      </div>
+      <div class="badges">
+        ${d.ct?`<span class="badge b-green">${t("cert")}</span>`:""}
+        ${d.u?`<span class="badge b-red">${t("urg")}</span>`:""}
+        <span class="badge b-blue">${t("dispo")}</span>
+      </div>
+      <div class="doc-foot">
+        <div class="price">${d.p.toLocaleString()} ${t("da")}<span> ${t("perC")}</span></div>
+        <button class="btn-rdv" onclick="event.stopPropagation();openModal(${d.id})">${t("rdvBtn")}</button>
+      </div>
+    </div>`).join("");
+}
+
+/* ── PATIENT ── */
+function renderPatient(){
+  const d=T[lang];
+  document.getElementById("pat-title").textContent=d.patTitle;
+  document.getElementById("pat-sub").textContent=d.patSub;
+  document.getElementById("pat-s1").textContent=d.patS1;document.getElementById("pat-s2").textContent=d.patS2;document.getElementById("pat-s3").textContent=d.patS3;
+  document.getElementById("pat-info-title").textContent=d.patInfoTitle;document.getElementById("pat-health-title").textContent=d.patHealthTitle;
+  ["pi1","pi2","pi3","pi4","pi5"].forEach(id=>document.getElementById(id).textContent=d[id]);
+  ["ph1","ph2","ph3","ph4"].forEach(id=>document.getElementById(id).textContent=d[id]);
+  document.getElementById("pat-rdv-label").textContent=d.patRdvLabel;
+  document.getElementById("pat-rdv-s1").textContent=d.patRdvS1;document.getElementById("pat-rdv-s2").textContent=d.patRdvS2;document.getElementById("pat-rdv-s3").textContent=d.patRdvS3;
+  document.getElementById("pat-new-rdv-btn").textContent=d.patNewRdv;
+}
+
+/* ── MEDECIN ── */
+function renderMed(){
+  const d=T[lang];
+  document.getElementById("med-title").textContent=d.medTitle;
+  document.getElementById("cert-badge").textContent=d.certBadge;
+  document.getElementById("med-stats").innerHTML=d.medStats.map(s=>`<div class="stat-card" style="border-left-color:${s.bc}"><div class="stat-num" style="color:${s.c}">${s.n}</div><div class="stat-lbl">${s.l}</div></div>`).join("");
+  document.getElementById("med-tabs").innerHTML=d.medTabs.map((tb,i)=>`<button class="tab${i===medTab?" active":""}" onclick="switchMedTab(${i})">${tb}</button>`).join("");
+  renderMedContent();
+}
+function switchMedTab(i){medTab=i;document.querySelectorAll("#med-tabs .tab").forEach((tb,j)=>tb.classList.toggle("active",j===i));renderMedContent();}
+function renderMedContent(){
+  const c=document.getElementById("med-content");const d=T[lang];
+  if(medTab===0){
+    const cal=[[{v:"",e:1},{v:"",e:1},{v:"1",a:1},{v:"2",a:1},{v:"3",b:1},{v:"4"},{v:"5"}],[{v:"6",a:1},{v:"7",t:1},{v:"8",b:1},{v:"9",a:1},{v:"10",a:1},{v:"11"},{v:"12"}],[{v:"13",b:1},{v:"14",a:1},{v:"15",a:1},{v:"16",b:1},{v:"17",a:1},{v:"18"},{v:"19"}],[{v:"20",a:1},{v:"21",a:1},{v:"22",b:1},{v:"23",a:1},{v:"24",a:1},{v:"25"},{v:"26"}]];
+    c.innerHTML=`<div class="section-label">${d.calTitle}</div>
+      <div class="cal-grid">${d.calDays.map(dy=>`<div class="cal-cell hdr">${dy}</div>`).join("")}${cal.flat().map(cl=>`<div class="cal-cell${cl.e?" empty":cl.t?" today":cl.a?" avail":cl.b?" busy":""}">${cl.v||""}</div>`).join("")}</div>
+      <div class="cal-legend"><span><span class="leg-dot" style="background:var(--green-light);border:1px solid #c3e6cc"></span>${d.dispo}</span><span><span class="leg-dot" style="background:var(--red-light);border:1px solid #f5c6c2"></span>Complet</span><span><span class="leg-dot" style="background:var(--green)"></span>Auj.</span></div>
+      <div class="section-label">${d.rdvSec}</div>
+      <div class="rdv-list">${d.medRdvs.map(r=>`<div class="rdv-item"><div class="rdv-icon">🩺</div><div class="rdv-info"><h4>${r.p}</h4><p>${r.t} · ${r.m}</p></div><div class="rdv-right">${r.u?`<span class="badge b-red" style="font-size:10px">!</span>`:""}<span class="badge ${r.sc}">${r.s}</span></div></div>`).join("")}</div>`;
+  } else if(medTab===1){
+    c.innerHTML=`<div class="rdv-list">${d.medRdvs.map(r=>`<div class="rdv-item"><div class="rdv-icon">📋</div><div class="rdv-info"><h4>${r.p}</h4><p>${r.t} · ${r.m}</p></div><span class="badge ${r.sc}">${r.s}</span></div>`).join("")}</div>`;
+  } else {
+    c.innerHTML=`<div class="section-label">${d.revTitle}</div>${d.revBars.map(b=>`<div class="bar-row"><span class="bar-lbl">${b[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${b[1]}%;background:var(--green)">${b[2]}</div></div></div>`).join("")}<div class="section-label" style="margin-top:20px">${d.specTitle}</div>${d.specBars.map(b=>`<div class="bar-row"><span class="bar-lbl">${b[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${b[1]}%;background:var(--blue)">${b[2]}</div></div></div>`).join("")}`;
+  }
+}
+
+/* ── ADMIN ── */
+function renderAdmin(){
+  const d=T[lang];
+  document.getElementById("admin-title").textContent=d.adminTitle;
+  document.getElementById("admin-sub").textContent=d.adminSub;
+  // Update admin nav tabs
+  const navTabs=document.querySelectorAll("#admin-nav .tab");
+  d.adminTabs.forEach((tb,i)=>{if(navTabs[i])navTabs[i].textContent=tb;});
+  renderAdminContent();
+}
+function switchAdminTab(i,el){
+  adminTab=i;
+  document.querySelectorAll("#admin-nav .tab").forEach((t,j)=>t.classList.toggle("active",j===i));
+  renderAdminContent();
+}
+function renderAdminContent(){
+  const c=document.getElementById("admin-content");const d=T[lang];
+  if(adminTab===0){
+    c.innerHTML=`<div class="stat-grid">${d.adminOverviewStats.map(s=>`<div class="stat-card" style="border-left-color:${s.c}"><div class="stat-num" style="color:${s.c}">${s.n}</div><div class="stat-lbl">${s.l}</div></div>`).join("")}</div>
+    <div class="section-label">${d.rdvSec}</div>
+    <div class="rdv-list">${d.medRdvs.map(r=>`<div class="rdv-item"><div class="rdv-icon">🩺</div><div class="rdv-info"><h4>${r.p}</h4><p>${r.t} · ${r.m}</p></div><span class="badge ${r.sc}">${r.s}</span></div>`).join("")}</div>`;
+  } else if(adminTab===1){
+    c.innerHTML=`<div class="section-label">${d.valTitle}</div><div class="table-wrap"><table class="admin-table"><thead><tr>${d.valCols.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${d.valRows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="badge b-blue">${r[3]}</span></td><td><div class="action-btns"><button class="btn-sm btn-ok" onclick="doVal(this,'ok')">${d.approve}</button><button class="btn-sm btn-no" onclick="doVal(this,'no')">${d.reject}</button></div></td></tr>`).join("")}</tbody></table></div>`;
+  } else if(adminTab===2){
+    c.innerHTML=`<div class="section-label">${d.avisTitle}</div><div class="table-wrap"><table class="admin-table"><thead><tr>${d.avisCols.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${d.avisRows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="color:var(--amber)">${r[2]}</td><td style="font-style:italic;font-size:12px;color:var(--text-2)">"${r[3]}"</td><td><div class="action-btns"><button class="btn-sm btn-ok">${d.publish}</button><button class="btn-sm btn-no">${d.hide}</button></div></td></tr>`).join("")}</tbody></table></div>`;
+  } else if(adminTab===3){
+    c.innerHTML=`<div class="stat-grid" style="margin-bottom:20px">${d.aboStats.map(s=>`<div class="stat-card" style="border-left-color:${s.c}"><div class="stat-num" style="color:${s.c}">${s.n}</div><div class="stat-lbl">${s.l}</div></div>`).join("")}</div><div class="section-label">${d.aboTitle}</div><div class="table-wrap"><table class="admin-table"><thead><tr>${d.aboCols.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${d.aboRows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td style="font-size:12px">${r[1]}</td><td>${r[2]}</td><td style="font-size:12px;color:var(--text-3)">${r[3]}</td><td><span class="badge ${r[5]}">${r[4]}</span></td></tr>`).join("")}</tbody></table></div>`;
+  } else {
+    // Admin can also see the full search
+    c.innerHTML=`<div class="section-label">${t("kickerTxt")}</div>`;
+    renderFilters();render();
+    // Move the home page content inside admin
+    const homeContent=document.getElementById("page-home");
+    homeContent.style.display="block";
+    document.getElementById("page-admin").style.display="none";
+    // Actually just show home for search tab
+    showPage("home");
+    renderFilters();render();
+    // Then switch back (admin's search tab = show home page)
+    document.getElementById("page-home").style.display="block";
+    return;
+  }
+}
+function doVal(btn,a){btn.closest("tr").querySelector(".action-btns").innerHTML=a==="ok"?`<span class="badge b-green">${T[lang].approve} ✓</span>`:`<span class="badge b-red">${T[lang].reject} ✗</span>`;}
+
+/* ── MODAL RDV ── */
+function openModal(id){
+  selDoc=DOCS.find(d=>d.id===id);selSlot="";step=1;
+  document.getElementById("modal-inner").setAttribute("dir",lang==="ar"?"rtl":"ltr");
+  document.getElementById("modal-h2").textContent=t("modalTitle")+" — "+selDoc[lang];
+  document.getElementById("modal").style.display="flex";
+  renderStep();
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+function renderSteps(){document.getElementById("steps-row").innerHTML=t("steps").map((s,i)=>`<div class="step-lbl${i+1===step?" active":i+1<step?" done":""}">${s}</div>`).join("");}
+function renderStep(){
+  renderSteps();const c=document.getElementById("step-content");const d=T[lang];
+  if(step===1){
+    const sl=["08:00","08:30","09:00","09:30","10:00","10:30","11:00","14:00","14:30"];
+    const tk=[0,3,6];
+    c.innerHTML=`<div class="slot-hint">${d.slotHint}</div><div class="slot-day">${d.slotDay}</div><div class="slots-grid">${sl.map((s,i)=>`<div class="slot${tk.includes(i)?" taken":""}" onclick="pickSlot(this,'${s}')">${tk.includes(i)?d.taken:s}</div>`).join("")}</div><div class="mactions"><button class="btn-back" onclick="closeModal()">${d.cancel}</button><button class="btn-next" onclick="goStep(2)">${d.nextBtn}</button></div>`;
+  } else if(step===2){
+    const pr=selDoc.p.toLocaleString();
+    c.innerHTML=`<div class="fgroup"><label>${d.motif}</label><textarea placeholder="${d.motifPh}"></textarea></div><div class="fgroup"><label>${d.cType}</label><select>${d.cTypes.map(o=>`<option>${o}</option>`).join("")}</select></div><div class="fgroup"><label>${d.ins}</label><select>${d.insOpts.map(o=>`<option>${o}</option>`).join("")}</select></div><div class="sum-box"><div class="sum-row"><span>${d.sumCons}</span><span>${pr} ${t("da")}</span></div><div class="sum-row tot"><span>${d.sumTot}</span><span>${pr} ${t("da")}</span></div></div><div class="mactions"><button class="btn-back" onclick="goStep(1)">${d.back}</button><button class="btn-pay" onclick="goStep(3)">${d.payBtn}</button></div>`;
+  } else {
+    c.innerHTML=`<div class="success-wrap"><div class="success-circle">✓</div><div class="success-title">${d.okTitle}</div><div class="success-sub">${d.okSub}</div><div class="sum-box" style="text-align:${lang==="ar"?"right":"left"}"><div class="sum-row"><span>${d.cDoc}</span><span>${selDoc[lang]}</span></div><div class="sum-row"><span>${d.cSp}</span><span>${spec(selDoc.sk)}</span></div><div class="sum-row"><span>${d.cDate}</span><span>${d.cDay}${selSlot?" · "+selSlot:""}</span></div><div class="sum-row tot"><span>${d.cMt}</span><span>${selDoc.p.toLocaleString()} ${t("da")}</span></div></div><div class="notif-bar">${d.notif}</div><div class="mactions" style="justify-content:center;margin-top:16px"><button class="btn-next" onclick="closeModal()">${d.closeBtn}</button></div></div>`;
+  }
+}
+function goStep(n){step=n;renderStep();}
+function pickSlot(el,s){if(el.classList.contains("taken"))return;document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");selSlot=s;}
+
+/* ── INIT ── */
+renderFilters();render();
+</script>
+</body>
+</html>
